@@ -1,0 +1,56 @@
+services:
+    postgres:
+        image: postgres:15
+        container_name: postgres_db
+        environment:
+            POSTGRES_DB: myapp
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: password123
+        ports:
+            - "54320:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        restart: unless-stopped
+
+    mysql:
+        image: mysql:8.0
+        container_name: mysql_db
+        environment:
+            MYSQL_ROOT_PASSWORD: rootpassword123
+            MYSQL_DATABASE: myapp
+            MYSQL_USER: mysql
+            MYSQL_PASSWORD: password123
+        ports:
+            - "33060:3306"
+        volumes:
+            - mysql_data:/var/lib/mysql
+        restart: unless-stopped
+
+    redis:
+        image: redis:7-alpine
+        container_name: redis_cache
+        ports:
+            - "63790:6379"
+        volumes:
+            - redis_data:/data
+        restart: unless-stopped
+        command: redis-server --appendonly yes
+
+    sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        container_name: sqlserver_db
+        environment:
+            ACCEPT_EULA: Y
+            SA_PASSWORD: Password123!
+            MSSQL_PID: Express
+        ports:
+            - "14330:1433"
+        volumes:
+            - sqlserver_data:/var/opt/mssql
+        restart: unless-stopped
+
+volumes:
+    postgres_data:
+    mysql_data:
+    redis_data:
+    sqlserver_data:
